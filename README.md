@@ -90,6 +90,6 @@ The practical payoff is simple: when an agent actually grasps why two nodes are 
 
 ## Connect
 
-🌐 Website — [callmedai.com](https://callmedai.com) · [patchward.dev](https://patchward.dev) · [fixprove.dev](https://fixprove.dev)
+🌐 Website — [yehor.ai](https://yehor.ai) · [callmedai.com](https://callmedai.com) · [patchward.dev](https://patchward.dev) · [fixprove.dev](https://fixprove.dev)
 💼 LinkedIn — [linkedin.com/in/yehorkaliberda](https://linkedin.com/in/yehorkaliberda)
 ✉️ Email — yehor@yehor.ai
