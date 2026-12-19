@@ -6,9 +6,9 @@ I build autonomous engineering agents that treat codebases as semantic graphs �
 
 ## Products
 
-### Symbiote — Autonomous Type Annotation Engine
+### Provenar — Autonomous Type Annotation Engine
 
-Symbiote maps a Python repository into a typed AST dependency graph and runs a multi-agent Mirror Pass that writes PEP 484 annotations under collision-free file locks. Delivers a single reviewable PR with 0 pyright errors confirmed before it leaves the system.
+Provenar maps a Python repository into a typed AST dependency graph and runs a multi-agent Mirror Pass that writes PEP 484 annotations under collision-free file locks. Delivers a single reviewable PR with 0 pyright errors confirmed before it leaves the system.
 
 **Architecture highlights**
 
@@ -74,8 +74,8 @@ Status: live on PyPI and npm, running as a GitHub App check on internal pull req
 
 | Repository | Type | Result |
 | --- | --- | --- |
-| [mpfb2](https://github.com/makehumancommunity/mpfb2) | Type annotations (Symbiote) | Multiple PRs merged (#377, #378 and following) |
-| [aeon-timeseries/aeon](https://github.com/aeon-toolkit/aeon) | Type annotations (Symbiote) | PR #235 merged |
+| [mpfb2](https://github.com/makehumancommunity/mpfb2) | Type annotations (Provenar) | Multiple PRs merged (#377, #378 and following) |
+| [aeon-timeseries/aeon](https://github.com/aeon-toolkit/aeon) | Type annotations (Provenar) | PR #235 merged |
 | [domainaware/checkdmarc](https://github.com/domainaware/checkdmarc) | Security fix (Patchward) | Finding credited by the maintainer; closed as superseded by the maintainer's own narrower fix, shipped in v5.17.3 |
 
 PRs generated autonomously and verified before submission. Full run-by-run record: [callmedai.com](https://callmedai.com).
