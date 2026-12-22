@@ -1,95 +1,59 @@
-Yehor Kaliberda 🇩🇰
+# Yehor Kaliberda
 
-AI Directive Engineer & Founder · Aarhus, Denmark
+AI engineer and AI architect in Aarhus, Denmark. I have worked with AI since
+2024. I design and build AI tools, and the checks around their output.
 
-I build autonomous engineering agents that treat codebases as semantic graphs — and ship the results as verified, reviewable Pull Requests.
+Python and TypeScript, with Claude Code as my daily tool.
 
-## Products
+## Projects
 
-### Provenar — Autonomous Type Annotation Engine
+### [8000events.com](https://8000events.com): what's on in Aarhus
 
-Provenar maps a Python repository into a typed AST dependency graph and runs a multi-agent Mirror Pass that writes PEP 484 annotations under collision-free file locks. Delivers a single reviewable PR with 0 pyright errors confirmed before it leaves the system.
+A live web portal in English, Danish and Ukrainian. It collects public events
+from seven sources, checks each source before publishing, and links every event
+to the organiser's own page.
 
-**Architecture highlights**
+Python · Cloudflare Workers · MapLibre · code is private
 
-| Component | What it does |
-| --- | --- |
-| AST graph (tree-sitter + NetworkX) | Structural map of every import edge and call relationship |
-| Bouncer lock layer | Computes exact blast radius before any write; blocks concurrent collisions mechanically |
-| Nanosecond audit trail | Every agent action logged — full trace, reproducible execution |
-| Pydantic schema gates | Perception → Reasoning → Action loop; prevents structural drift |
+### [FixProve](https://github.com/FixProve/fixprove): catches code that AI made up
 
-Stack: Python 3.12 · tree-sitter · NetworkX · Anthropic Claude · Pydantic
-
-### Patchward — Autonomous Security Fix Pipeline
-
-Patchward scans your Python and JavaScript codebase for security findings, triages them, generates a targeted fix, and opens one bounded draft PR — with a receipt that states exactly which gates ran.
-
-```
-uv tool install patchward
-patchward fix --repo .
-```
-
-**Pipeline**
-
-| Stage | Detail |
-| --- | --- |
-| Scan | Semgrep · Bandit · pip-audit · Trivy · ESLint → unified SARIF |
-| Triage | AI analyst scores severity, filters noise, ranks by exploitability |
-| Fix-Gen | Claude generates minimal, surgical patches |
-| Verifier (3 gates) | Re-scan · diff bounds · test suite — every PR states exactly which gates ran |
-
-Static analysis runs entirely on-premise, in a network-isolated sandbox. The triage and fix-generation stages call the Anthropic API and read repository content to do their job — the verifier itself is deterministic and auditable.
-
-Stack: Python 3.12 · Semgrep · Bandit · pip-audit · Trivy · Anthropic Claude · GitPython
-
-**→ [patchward.dev](https://patchward.dev)**
-
-### FixProve — Deterministic CI Gate for AI-Written Code
-
-AI assistants write code that looks right and calls things that don't exist — a renamed method, a package that was never installed. FixProve resolves every import, call, and attribute your AI wrote against what's actually installed in your project. Deterministically. No model in the analysis loop.
+AI assistants sometimes call functions and packages that don't exist. FixProve
+checks imports, calls and attributes against the packages installed in the
+project. The check itself uses no AI, so the same code always gives the same
+answer.
 
 ```
 pip install fixprove
-npm install -g fixprove
 fixprove check /path/to/your/project
 ```
 
-**Example**
+```
+app.py:2: dependency-not-installed: fastapi_helpers.cache
+app.py:4: unresolved-symbol: pd.read_exel
+```
 
-| Your AI wrote | FixProve catches |
-| --- | --- |
-| `pd.read_exel("data.xlsx")` | `read_exel` doesn't exist on your installed pandas — did you mean `read_excel`? |
-| `from fastapi_helpers import cache` | `fastapi_helpers` isn't installed in this environment |
+Python and TypeScript/JavaScript · on PyPI and npm · CLI and engine under MIT ·
+[fixprove.dev](https://fixprove.dev)
 
-Hard cases — dynamic imports, `__getattr__`, C-extension builtins, a crashing subprocess — degrade to an explicit flag. Never a guess, never a false positive.
+### [Patchward](https://github.com/yehorcallmedai-maker/Patchward): finds security problems and drafts the fix
 
-Stack: Python · TypeScript/JavaScript · AST resolution
+Patchward scans a repository, has Claude draft a small fix, checks the fix
+without AI, and opens a draft pull request for a person to review. It never
+merges anything itself.
 
-**→ [fixprove.dev](https://fixprove.dev)**
+Python · on PyPI · MIT · [patchward.dev](https://patchward.dev)
 
-Status: live on PyPI and npm, running as a GitHub App check on internal pull requests. Independent from CallMed AI — pre-traction, built and verified, not yet publicly marketed.
+## Merged in other projects
 
-## Track Record
+12 pull requests in 2026, ten of them in
+[MPFB2](https://github.com/makehumancommunity/mpfb2), the human generator for
+Blender. Two of those are security fixes made with Patchward:
+[#398](https://github.com/makehumancommunity/mpfb2/pull/398) and
+[#399](https://github.com/makehumancommunity/mpfb2/pull/399). The others are in
+[PyPSA-Earth](https://github.com/pypsa-meets-earth/pypsa-earth/pull/1915) and
+[Aeon](https://github.com/aaronjmars/aeon/pull/235).
 
-| Repository | Type | Result |
-| --- | --- | --- |
-| [mpfb2](https://github.com/makehumancommunity/mpfb2) | Type annotations (Provenar) | Multiple PRs merged (#377, #378 and following) |
-| [aeon-timeseries/aeon](https://github.com/aeon-toolkit/aeon) | Type annotations (Provenar) | PR #235 merged |
-| [domainaware/checkdmarc](https://github.com/domainaware/checkdmarc) | Security fix (Patchward) | Finding credited by the maintainer; closed as superseded by the maintainer's own narrower fix, shipped in v5.17.3 |
+## Contact
 
-PRs generated autonomously and verified before submission. Full run-by-run record: [callmedai.com](https://callmedai.com).
-
-## How I Think About Code
-
-Every import is an edge, and every function call is a relationship. Refactoring isn't just applying diffs—it's mutating a graph.
-
-That’s the whole premise behind the agents I build. They reason about underlying structure instead of endlessly reshuffling blind bytes, which is frankly more than I can say for most human stand-ups I’ve sat through.
-
-The practical payoff is simple: when an agent actually grasps why two nodes are connected, its changes become provably safe, not just syntactically valid.
-
-## Connect
-
-🌐 Website — [yehor.ai](https://yehor.ai) · [callmedai.com](https://callmedai.com) · [patchward.dev](https://patchward.dev) · [fixprove.dev](https://fixprove.dev)
-💼 LinkedIn — [linkedin.com/in/yehorkaliberda](https://linkedin.com/in/yehorkaliberda)
-✉️ Email — yehor@yehor.ai
+[yehor@yehor.ai](mailto:yehor@yehor.ai) · [yehor.ai](https://yehor.ai) ·
+[LinkedIn](https://linkedin.com/in/yehorkaliberda)
