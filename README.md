@@ -4,7 +4,7 @@ I design and build AI tools, and the checks around their output.
 
 **[FixProve](https://github.com/FixProve/fixprove)** Catches functions and packages that an AI made up. `pip install fixprove`
 
-**[Patchward](https://github.com/yehorcallmedai-maker/Patchward)** Finds security problems in code and drafts the fix for a person to review. `pip install patchward`
+**[Patchward](https://pypi.org/project/patchward/)** Finds security problems in code and drafts the fix for a person to review. `pip install patchward`
 
 **Merged in other projects:** 13 pull requests in 2026, ten of them in [MPFB2](https://github.com/makehumancommunity/mpfb2), the human generator for Blender. The others are in [PyPSA-Earth](https://github.com/pypsa-meets-earth/pypsa-earth/pull/1915), [Mellea](https://github.com/generative-computing/mellea/pull/1263) and [Aeon](https://github.com/aaronjmars/aeon/pull/235).
 
